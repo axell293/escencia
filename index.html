@@ -979,10 +979,10 @@
     transform:translateX(100%); transition:transform .35s cubic-bezier(.65,0,.35,1);
   }
   .drawer.open{transform:translateX(0);}
-  .drawer-head{padding:26px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;}
+  .drawer-head{padding:16px 22px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;}
   .drawer-head h3{font-family:'Playfair Display',serif; font-size:19px; color:var(--chrome-1);}
   .drawer-head button{background:none; border:none; color:var(--text-dim); font-size:22px; cursor:pointer;}
-  .drawer-items{flex:1; overflow-y:auto; padding:10px 28px;}
+  .drawer-items{flex:1; overflow-y:auto; padding:6px 22px;}
   .cart-item{display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--line); gap:12px;}
   .cart-item .ci-thumb{
     width:44px; height:44px; flex-shrink:0; border:1px solid var(--line); overflow:hidden; background:var(--card);
@@ -996,29 +996,29 @@
   .qty-ctrl span{font-family:'JetBrains Mono',monospace; font-size:13px; min-width:14px; text-align:center;}
   .ci-remove{background:none;border:none;color:var(--text-dim); cursor:pointer; font-size:16px;}
   .empty-cart{padding:60px 0; text-align:center; color:var(--text-dim); font-size:13.5px;}
-  .drawer-foot{padding:26px 28px; border-top:1px solid var(--line);}
-  .coupon-box{display:flex; gap:8px; margin-bottom:18px;}
-  .coupon-box input{flex:1; min-width:0; padding:11px 12px; border:1px solid var(--line); background:var(--card); color:var(--text); font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase;}
+  .drawer-foot{padding:9px 18px; border-top:1px solid var(--line);}
+  .coupon-box{display:flex; gap:5px; margin-bottom:6px;}
+  .coupon-box input{flex:1; min-width:0; padding:6px 8px; border:1px solid var(--line); background:var(--card); color:var(--text); font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase;}
   .coupon-box input:focus{outline:none; border-color:var(--brass);}
-  .coupon-box button{padding:0 14px; border:1px solid var(--brass); background:transparent; color:var(--brass); font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; cursor:pointer;}
+  .coupon-box button{padding:0 8px; border:1px solid var(--brass); background:transparent; color:var(--brass); font-size:9px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; cursor:pointer;}
   .coupon-box button:hover{background:var(--brass); color:var(--charcoal);}
   .coupon-message{margin:-8px 0 16px; font-size:11px; line-height:1.45; color:var(--text-dim);}
   .coupon-message.success{color:#78d69a;}
   .coupon-message.error{color:var(--red-glow);}
-  .drawer-foot .total-row.subtotal{margin-bottom:8px;}
-  .drawer-foot .total-row.discount{margin-bottom:12px;}
+  .drawer-foot .total-row.subtotal{margin-bottom:3px;}
+  .drawer-foot .total-row.discount{margin-bottom:4px;}
   .drawer-foot .total-row.subtotal .t-amount,.drawer-foot .total-row.discount .t-amount{font-size:14px; color:var(--text-dim);}
   .drawer-foot .total-row.discount .t-label,.drawer-foot .total-row.discount .t-amount{color:#78d69a;}
-  .drawer-foot .total-row{display:flex; justify-content:space-between; margin-bottom:18px; font-family:'JetBrains Mono',monospace;}
+  .drawer-foot .total-row{display:flex; justify-content:space-between; margin-bottom:10px; font-family:'JetBrains Mono',monospace;}
   .trust-strip{
-    display:flex; flex-wrap:wrap; gap:8px 16px; margin-bottom:16px; padding-bottom:16px;
-    border-bottom:1px solid var(--line); font-size:11px; color:var(--text-dim); letter-spacing:.01em;
+    display:block; margin-bottom:6px; padding-bottom:5px;
+    border-bottom:1px solid var(--line); font-size:8px; color:var(--text-dim); letter-spacing:0; white-space:nowrap; overflow:hidden; text-align:center;
   }
-  .drawer-foot .total-row .t-label{font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em;}
-  .drawer-foot .total-row .t-amount{font-size:22px; color:var(--brass); font-weight:600;}
+  .drawer-foot .total-row .t-label{font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em;}
+  .drawer-foot .total-row .t-amount{font-size:18px; color:var(--brass); font-weight:600;}
   .checkout-methods{display:flex; flex-direction:column; gap:10px;}
   .method-btn{
-    width:100%; padding:15px; font-family:'Inter',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.05em; text-transform:uppercase;
+    width:100%; padding:9px; font-family:'Inter',sans-serif; font-weight:700; font-size:10px; letter-spacing:.05em; text-transform:uppercase;
     cursor:pointer; border:1px solid var(--line); background:transparent; color:var(--text); text-decoration:none;
     display:flex; align-items:center; justify-content:center; gap:8px; transition:all .2s;
   }
@@ -1027,8 +1027,20 @@
   .method-btn.transfer:hover{border-color:var(--brass); color:var(--brass);}
   .method-btn.card{background:linear-gradient(135deg,var(--red),#8e1420); border-color:var(--red); color:#fff;}
   .method-btn.card:hover{filter:brightness(1.1);}
-  .method-btn.card:disabled{opacity:.6; cursor:wait;}
+  .method-btn.card:disabled,.method-btn.transfer:disabled{opacity:.6; cursor:not-allowed;}
   .card-error{margin-top:12px; font-size:12px; color:var(--red-glow); line-height:1.6; display:none;}
+
+  .delivery-box{margin:0 0 7px; padding:5px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .delivery-box h4{font-size:9px; color:var(--chrome-1); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px;}
+  .delivery-box p{font-size:8.5px; line-height:1.2; color:var(--text-dim); margin-bottom:4px;}
+  .delivery-box select,.delivery-box input{width:100%; padding:5px 7px; border:1px solid var(--line); background:var(--charcoal); color:var(--text); font:10px 'Inter',sans-serif;}
+  .delivery-box select:focus,.delivery-box input:focus{outline:none; border-color:var(--brass);}
+  .delivery-city{display:none; margin-top:8px;}
+  .delivery-city.show{display:block;}
+  .delivery-status{margin:3px 0 0!important; color:var(--brass)!important; font-size:8.5px!important;}
+  .delivery-status.warning{color:var(--red-glow)!important;}
+  .delivery-note{display:none;}
+  .sr-only{position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important;}
 
   .transfer-box{margin-top:14px; padding:16px; border:1px dashed var(--line); font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-dim); line-height:1.9; display:none;}
   .transfer-box.show{display:block;}
@@ -1159,10 +1171,10 @@
 
   .drawer-foot{
     background:var(--charcoal); box-shadow:0 -18px 35px -28px rgba(0,0,0,.8);
-    padding-bottom:max(26px,env(safe-area-inset-bottom));
+    padding-bottom:max(14px,env(safe-area-inset-bottom));
   }
   .drawer-foot .total-row{align-items:flex-end;}
-  .drawer-foot .total-row .t-amount{font-size:26px;}
+  .drawer-foot .total-row .t-amount{font-size:22px;}
   .method-btn.card{box-shadow:0 10px 28px -14px rgba(200,30,44,.65);}
 
   footer{background:color-mix(in srgb,var(--charcoal) 62%,transparent);}
@@ -2018,32 +2030,34 @@
     <form id="profileForm" class="profile-form" onsubmit="saveProfile(event)">
       <p class="dp-label">Tus datos de entrega</p>
       <div class="pf-row">
-        <label>Nombre completo</label>
-        <input type="text" id="pfName" required placeholder="Tu nombre">
+        <label for="pfName">Nombre completo</label>
+        <input type="text" id="pfName" name="name" autocomplete="name" required placeholder="Tu nombre">
       </div>
       <div class="pf-row">
-        <label>Teléfono</label>
-        <input type="tel" id="pfPhone" required placeholder="612 000 0000">
+        <label for="pfPhone">Teléfono</label>
+        <input type="tel" id="pfPhone" name="phone" autocomplete="tel" required placeholder="612 000 0000">
       </div>
       <div class="pf-row">
-        <label>Dirección (calle, número y colonia) <span class="pf-required">*</span></label>
-        <input type="text" id="pfAddress" required placeholder="Ej. Calle Reforma 123, Col. Centro" oninput="this.classList.remove('invalid'); document.getElementById('pfAddressError').style.display='none';">
-        <span class="pf-error" id="pfAddressError">Necesitamos tu dirección para poder entregarte el pedido.</span>
+        <label for="pfAddress">Dirección (calle, número y colonia) <span class="pf-required">*</span></label>
+        <input type="text" id="pfAddress" name="address" autocomplete="street-address" required aria-describedby="pfAddressError" placeholder="Ej. Calle Reforma 123, Col. Centro" oninput="this.classList.remove('invalid'); document.getElementById('pfAddressError').style.display='none';">
+        <span class="pf-error" id="pfAddressError" role="alert">Necesitamos tu dirección para poder entregarte el pedido.</span>
       </div>
       <div class="pf-grid-2">
         <div class="pf-row">
-          <label>Ciudad / Estado</label>
-          <input type="text" id="pfCity" placeholder="La Paz, BCS">
+          <label for="pfCity">Ciudad / Estado</label>
+          <input type="text" id="pfCity" name="city" autocomplete="address-level2" placeholder="La Paz, BCS">
         </div>
         <div class="pf-row">
-          <label>Código Postal</label>
-          <input type="text" id="pfZip" placeholder="23000">
+          <label for="pfZip">Código Postal</label>
+          <input type="text" id="pfZip" name="zip" autocomplete="postal-code" placeholder="23000">
         </div>
       </div>
       <div class="pf-row">
-        <label>Correo (opcional)</label>
-        <input type="email" id="pfEmail" placeholder="tucorreo@ejemplo.com">
+        <label for="pfEmail">Correo (opcional)</label>
+        <input type="email" id="pfEmail" name="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
       </div>
+      <label class="pf-consent"><input type="checkbox" id="pfConsent" required aria-describedby="pfConsentNote"> <span>Autorizo guardar mis datos para agilizar pedidos y enviarlos al servicio de atención.</span></label>
+      <p class="pf-note" id="pfConsentNote">Puedes borrar tus datos desde este perfil. No guardes información que no quieras compartir.</p>
       <button type="submit" class="btn-primary pf-submit">Guardar mis datos</button>
       <p class="pf-note">Se guardan en este navegador para agilizar tu próximo pedido.</p>
     </form>
@@ -2427,6 +2441,19 @@
       <button type="button" onclick="applyCoupon()">Aplicar</button>
     </div>
     <div class="coupon-message" id="couponMessage" aria-live="polite"></div>
+    <div class="delivery-box">
+      <h4>Selecciona dónde recibirás tu pedido</h4>
+      <p>La Paz: punto medio · Fuera de La Paz: envío adicional cotizado antes de pagar.</p>
+      <label for="deliveryZone" class="sr-only">Zona de entrega</label>
+      <select id="deliveryZone" onchange="selectDeliveryZone(this.value)">
+        <option value="">Selecciona tu ubicación</option>
+        <option value="local">La Paz, BCS — punto medio</option>
+        <option value="outside">Fuera de La Paz — cotizar envío</option>
+      </select>
+      <input class="delivery-city" id="deliveryCity" type="text" placeholder="¿En qué ciudad y estado estás?" autocomplete="address-level2" oninput="updateDeliveryCity(this.value)">
+      <p class="delivery-status" id="deliveryStatus" aria-live="polite">Selecciona dónde recibirás tu pedido para continuar.</p>
+      <p class="delivery-note">El total mostrado corresponde únicamente a los productos y descuentos.</p>
+    </div>
     <div class="total-row subtotal">
       <span class="t-label">Subtotal</span>
       <span class="t-amount mono" id="cartSubtotal">$0</span>
@@ -2436,16 +2463,16 @@
       <span class="t-amount mono" id="cartDiscount">-$0</span>
     </div>
     <div class="total-row">
-      <span class="t-label">Total</span>
+      <span class="t-label">Total de productos</span>
       <span class="t-amount mono" id="cartTotal">$0</span>
     </div>
     <div class="checkout-methods">
       <button class="method-btn card" id="cardCheckout" onclick="payWithMercadoPago()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        Pagar con tarjeta
+        <span id="cardCheckoutLabel">Pagar con tarjeta</span>
       </button>
       <a href="#" class="method-btn whatsapp" id="waCheckout" target="_blank" rel="noopener">Cerrar pedido por WhatsApp</a>
-      <button class="method-btn transfer" onclick="toggleTransfer()">Ver datos de transferencia</button>
+      <button class="method-btn transfer" id="transferCheckout" onclick="toggleTransfer()">Ver datos de transferencia</button>
     </div>
     <p class="card-error" id="cardError" style="display:none;"></p>
     <div class="transfer-box" id="transferBox">
@@ -2595,6 +2622,8 @@ window.__ESCENCIA_IMAGES__ = {
   let activeMood = null;
   let cart = {}; // key: "name|size" -> {name,size,price,qty}
   let profile = null; // {name, phone, address, city, zip, email}
+  let deliveryZone = null; // local | outside
+  let deliveryCity = '';
 
   const grid = document.getElementById('catalogGrid');
   const WHATSAPP_NUMBER = "526122006542";
@@ -2658,6 +2687,11 @@ window.__ESCENCIA_IMAGES__ = {
   if(savedProfile && savedProfile.name){
     profile = savedProfile;
   }
+  const savedDelivery = loadLocal('escencia_delivery');
+  if(savedDelivery && typeof savedDelivery === 'object'){
+    deliveryZone = savedDelivery.zone || null;
+    deliveryCity = savedDelivery.city || '';
+  }
 
   // Public Key de Mercado Pago (segura de exponer en el frontend)
   const MP_PUBLIC_KEY = "APP_USR-2a488d33-4509-48f1-9bd2-72b348aab08e";
@@ -2666,6 +2700,16 @@ window.__ESCENCIA_IMAGES__ = {
     const keys = Object.keys(cart);
     if(keys.length === 0){
       showToast('Tu carrito está vacío');
+      return;
+    }
+    if(deliveryZone !== 'local'){
+      const cardError = document.getElementById('cardError');
+      if(cardError){
+        cardError.textContent = deliveryZone === 'outside'
+          ? 'Selecciona dónde recibirás tu pedido. Para envíos fuera de La Paz, primero cotizamos el costo.'
+          : 'Selecciona dónde recibirás tu pedido para continuar.';
+        cardError.style.display = 'block';
+      }
       return;
     }
 
@@ -2686,13 +2730,13 @@ window.__ESCENCIA_IMAGES__ = {
           num_items: cartCount()
         });
       }
-      localStorage.setItem('escencia_last_total', String(cartSubtotal()));
-
       const res = await fetch('/.netlify/functions/create-preference', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          items,
+          // El backend debe reconstruir precios y productos desde su catálogo.
+          // Nunca se debe confiar en price/img enviados por el navegador.
+          items: items.map(({name, size, qty}) => ({name, size, qty})),
           customer: profile ? {
             name: profile.name,
             phone: profile.phone,
@@ -2700,7 +2744,10 @@ window.__ESCENCIA_IMAGES__ = {
             city: profile.city,
             zip: profile.zip,
             email: profile.email,
+            deliveryZone,
+            deliveryCity,
           } : null,
+          delivery: {zone: deliveryZone, city: deliveryCity},
         }),
       });
       const data = await res.json();
@@ -2711,7 +2758,7 @@ window.__ESCENCIA_IMAGES__ = {
 
       window.location.href = data.init_point;
     } catch(err){
-      errorEl.textContent = 'No se pudo conectar con Mercado Pago. Intenta de nuevo o usa otro método de pago.';
+      errorEl.textContent = 'No pudimos abrir el pago en este momento. Tu pedido no se ha cobrado; inténtalo de nuevo o escríbenos por WhatsApp.';
       errorEl.style.display = 'block';
       btn.disabled = false;
       btn.innerHTML = originalText;
@@ -2962,6 +3009,35 @@ window.__ESCENCIA_IMAGES__ = {
 
   function updateCartUI(){
     saveLocal('escencia_cart', cart);
+    const deliverySelect = document.getElementById('deliveryZone');
+    const deliveryCityInput = document.getElementById('deliveryCity');
+    const deliveryStatus = document.getElementById('deliveryStatus');
+    const cardCheckout = document.getElementById('cardCheckout');
+    const transferCheckout = document.getElementById('transferCheckout');
+    const waCheckout = document.getElementById('waCheckout');
+    if(deliverySelect) deliverySelect.value = deliveryZone || '';
+    if(deliveryCityInput){
+      deliveryCityInput.value = deliveryCity;
+      deliveryCityInput.classList.toggle('show', deliveryZone === 'outside');
+    }
+    if(deliveryStatus){
+      deliveryStatus.classList.toggle('warning', deliveryZone === 'outside');
+      deliveryStatus.textContent = deliveryZone === 'local'
+        ? 'Entrega local: coordinamos un punto medio en La Paz, BCS.'
+        : deliveryZone === 'outside'
+          ? 'El envío se cotiza por WhatsApp. No pagues con tarjeta todavía.'
+          : 'Selecciona dónde recibirás tu pedido para continuar.';
+    }
+    if(cardCheckout){
+      cardCheckout.disabled = deliveryZone !== 'local';
+      cardCheckout.title = deliveryZone === 'outside' ? 'Cotiza primero tu envío por WhatsApp' : '';
+      const cardLabel = document.getElementById('cardCheckoutLabel');
+      if(cardLabel) cardLabel.textContent = deliveryZone === 'local' ? 'Pagar con tarjeta' : deliveryZone === 'outside' ? 'Cotiza envío primero' : 'Selecciona tu zona para pagar';
+    }
+    if(transferCheckout){
+      transferCheckout.disabled = deliveryZone !== 'local';
+      transferCheckout.title = deliveryZone === 'outside' ? 'Cotiza primero tu envío por WhatsApp' : '';
+    }
     const countEl = document.getElementById('cartCount');
     const newCount = cartCount();
     if(countEl.textContent !== String(newCount) && newCount > 0){
@@ -3017,12 +3093,42 @@ window.__ESCENCIA_IMAGES__ = {
       msg += `• ${it.name} (${it.size}) x${it.qty} — $${it.price*it.qty}\n`;
     });
     if(discount) msg += `\nDescuento (AMODECANTS2026): -$${discount}`;
-    msg += `\nTotal: $${cartTotal()}`;
-    document.getElementById('waCheckout').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    msg += `\nTotal de productos: $${cartTotal()}`;
+    if(deliveryZone === 'local'){
+      msg += '\nEntrega: La Paz, BCS — punto medio';
+      waCheckout.textContent = 'Cerrar pedido por WhatsApp';
+    } else if(deliveryZone === 'outside'){
+      msg += `\nEnvío: cotizar\nCiudad: ${deliveryCity || 'Por confirmar'}`;
+      waCheckout.textContent = 'Cotizar envío por WhatsApp';
+    } else {
+      msg += '\nEntrega: por confirmar';
+      waCheckout.textContent = 'Indicar ubicación por WhatsApp';
+    }
+    waCheckout.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function selectDeliveryZone(zone){
+    deliveryZone = zone === 'local' || zone === 'outside' ? zone : null;
+    if(deliveryZone !== 'outside') deliveryCity = '';
+    saveLocal('escencia_delivery', {zone: deliveryZone, city: deliveryCity});
+    updateCartUI();
+  }
+
+  function updateDeliveryCity(city){
+    deliveryCity = city.trimStart();
+    saveLocal('escencia_delivery', {zone: deliveryZone, city: deliveryCity});
+    updateCartUI();
   }
 
   function saveProfile(event){
     event.preventDefault();
+
+    const consent = document.getElementById('pfConsent');
+    if(!consent.checked){
+      showToast('Necesitamos tu autorización para guardar y enviar tus datos');
+      consent.focus();
+      return;
+    }
 
     const addressInput = document.getElementById('pfAddress');
     const addressError = document.getElementById('pfAddressError');
@@ -3429,29 +3535,16 @@ window.__ESCENCIA_IMAGES__ = {
     }
 
     if(pago === 'exito'){
-      icon.textContent = '✅';
-      title.textContent = '¡Pago confirmado!';
-      text.textContent = 'Recibimos tu pago correctamente. Para coordinar tu envío o entrega, confírmanos tu pedido y tu dirección por WhatsApp.';
-      const msg = `Hola, ya realicé mi pago con tarjeta ✅\n\nMi pedido:\n${orderRaw}\n\nPor favor confírmenme la entrega.`;
+      // El parámetro de retorno es manipulable por el cliente. No lo tratamos
+      // como confirmación de pago ni disparamos Purchase desde el navegador.
+      modal.classList.add('status-pendiente');
+      icon.textContent = '⏳';
+      title.textContent = 'Pago recibido; confirmando…';
+      text.textContent = 'Mercado Pago recibió tu retorno, pero confirmaremos el pago en servidor antes de preparar tu pedido. Escríbenos por WhatsApp para coordinar la entrega.';
+      const msg = `Hola, regresé de Mercado Pago y necesito confirmar mi pedido.\n\nMi pedido:\n${orderRaw}`;
       waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       waLink.style.display = 'flex';
-
-      if(typeof fbq === 'function'){
-        const lastTotal = parseFloat(localStorage.getItem('escencia_last_total')) || 0;
-        fbq('track', 'Purchase', {
-          value: lastTotal,
-          currency: 'MXN'
-        });
-      }
-      localStorage.removeItem('escencia_last_total');
-
-      // El pago ya se completó, vaciamos el carrito para no confundir con un pedido pendiente
-      cart = {};
-      updateCartUI();
-      renderCatalog();
-
-      // Suma un sello a la tarjeta de lealtad
-      addStamp();
+      // El carrito y los sellos se conservan hasta recibir confirmación real.
     } else if(pago === 'pendiente'){
       modal.classList.add('status-pendiente');
       icon.textContent = '⏳';
