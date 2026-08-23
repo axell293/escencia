@@ -2734,9 +2734,9 @@ window.__ESCENCIA_IMAGES__ = {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          // El backend debe reconstruir precios y productos desde su catálogo.
-          // Nunca se debe confiar en price/img enviados por el navegador.
-          items: items.map(({name, size, qty}) => ({name, size, qty})),
+          // Mantiene el formato que ya espera la función de Netlify.
+          // La validación definitiva de precios debe hacerse en el backend.
+          items,
           customer: profile ? {
             name: profile.name,
             phone: profile.phone,
@@ -2744,10 +2744,7 @@ window.__ESCENCIA_IMAGES__ = {
             city: profile.city,
             zip: profile.zip,
             email: profile.email,
-            deliveryZone,
-            deliveryCity,
           } : null,
-          delivery: {zone: deliveryZone, city: deliveryCity},
         }),
       });
       const data = await res.json();
