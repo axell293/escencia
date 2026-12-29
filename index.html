@@ -54,7 +54,7 @@
   "@context": "https://schema.org",
   "@type": "Store",
   "name": "Escencia Perfumería",
-  "description": "Decants originales de fragancias de diseñador, árabes y de nicho. 3ml y 5ml, 100% originales.",
+  "description": "Decants originales de 5 ml de fragancias de diseñador, árabes y de nicho.",
   "url": "https://escenciaperfumeria.com/",
   "image": "https://escenciaperfumeria.com/images/logo.webp",
   "telephone": "+526122006542",
@@ -1826,6 +1826,14 @@
   .pe-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(17,11,8,.7));}
   .pe-image{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.035);transition:transform 1.1s cubic-bezier(.22,1,.36,1);}
   .product-experience.show .pe-image{transform:scale(1);}
+  .pe-visual-orbit{position:absolute;z-index:4;inset:0;overflow:hidden;pointer-events:none;}
+  .pe-orbit-item{position:absolute;width:clamp(96px,22%,190px);height:clamp(96px,22%,190px);animation:pe-image-float 5.5s ease-in-out infinite;animation-delay:calc(var(--note-delay) + .85s);}
+  .pe-orbit-item.left{left:2%;top:12%;--orbit-x:-18px;--orbit-r:-8deg;}
+  .pe-orbit-item.right{right:2%;top:13%;--orbit-x:18px;--orbit-r:8deg;}
+  .pe-orbit-item.low{left:7%;bottom:2%;--orbit-x:-8px;--orbit-r:5deg;}
+  .pe-orbit-image{width:100%;height:100%;object-fit:contain;display:block;opacity:0;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));animation:pe-image-arrive .85s cubic-bezier(.18,.8,.2,1) forwards;animation-delay:var(--note-delay);}
+  @keyframes pe-image-arrive{from{opacity:0;transform:translate3d(var(--orbit-x),18px,0) scale(.72) rotate(var(--orbit-r))}to{opacity:.96;transform:translate3d(0,0,0) scale(1) rotate(0)}}
+  @keyframes pe-image-float{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-10px,0) rotate(2deg)}}
   .pe-stamp{position:absolute;left:26px;bottom:24px;z-index:2;font:600 9px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);}
   .pe-content{position:relative;overflow-y:auto;padding:clamp(58px,7vh,86px) clamp(28px,4.6vw,66px) 38px;display:flex;flex-direction:column;}
   .pe-content::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-100px;top:-120px;background:rgba(171,23,37,.19);filter:blur(38px);pointer-events:none;}
@@ -1833,6 +1841,7 @@
   .pe-title{font-family:'Playfair Display',serif;font-size:clamp(38px,4.1vw,64px);line-height:.94;font-weight:600;letter-spacing:-.035em;margin:20px 0;color:#f5efe4;text-wrap:balance;}
   .pe-description{font-size:14px;line-height:1.78;color:rgba(245,239,228,.68);max-width:52ch;}
   .pe-notes{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px;}
+  @media(prefers-reduced-motion:reduce){.pe-orbit-item{animation:none!important;transform:none!important}.pe-orbit-image{animation:none!important;opacity:.95;transform:none!important;}}
   .pe-note{padding:8px 10px;border:1px solid rgba(218,190,143,.2);font:500 9px/1 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,239,228,.78);}
   .pe-buy{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px;padding:22px 0;border-top:1px solid rgba(218,190,143,.18);border-bottom:1px solid rgba(218,190,143,.18);}
   .pe-format small{display:block;font:600 8px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,239,228,.42);margin-bottom:8px;}
@@ -1868,19 +1877,21 @@
     .pe-shell::before{content:"";position:absolute;z-index:2;top:0;bottom:0;left:61%;width:1px;background:linear-gradient(transparent 5%,rgba(218,190,143,.38) 34%,rgba(218,190,143,.12) 82%,transparent);pointer-events:none;}
     .pe-shell::after{content:"ESCENCIA";position:absolute;z-index:1;left:-18px;bottom:-55px;font:600 clamp(105px,13vw,190px)/.8 'Playfair Display',serif;letter-spacing:-.08em;color:rgba(245,239,228,.055);pointer-events:none;white-space:nowrap;}
     .pe-visual{position:absolute;inset:0;z-index:0;}
+    .pe-visual-orbit{inset:0 0 0 61%;z-index:2;}
+    .pe-orbit-item{width:clamp(64px,14%,120px);height:clamp(64px,14%,120px);}
     .pe-visual::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,10,8,.86) 0%,rgba(15,10,8,.48) 45%,rgba(15,10,8,.28) 67%,rgba(15,10,8,.75) 100%);pointer-events:none;}
     .pe-visual::after{background:linear-gradient(180deg,rgba(10,7,6,.16),transparent 45%,rgba(12,8,7,.84));}
     .pe-image{filter:saturate(.88) contrast(1.08) brightness(.75);}
-    .pe-stamp{top:27px;bottom:auto;left:auto;right:76px;writing-mode:vertical-rl;transform:rotate(180deg);height:max-content;}
+    .pe-stamp{top:22px;bottom:auto;left:auto;right:76px;z-index:7;writing-mode:horizontal-tb;transform:none;height:auto;max-width:calc(100% - 130px);white-space:normal;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.8);}
     .pe-content{z-index:3;height:100%;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.48fr) minmax(330px,.72fr);grid-template-rows:auto minmax(230px,1fr) auto auto;column-gap:clamp(32px,5vw,74px);padding:48px clamp(38px,5vw,70px) 34px;background:none;}
     .pe-content::before{width:420px;height:420px;right:6%;top:18%;background:rgba(171,23,37,.15);filter:blur(70px);}
     .pe-kicker{grid-column:1;grid-row:1;align-self:start;display:flex;align-items:center;gap:12px;}
     .pe-kicker::before{content:"";width:34px;height:1px;background:#d64a55;}
-    .pe-title{grid-column:1;grid-row:2;align-self:end;max-width:760px;font-size:clamp(60px,6.6vw,104px);line-height:.84;margin:25px 0 28px;text-shadow:0 18px 55px rgba(0,0,0,.32);}
+    .pe-title{position:relative;z-index:5;grid-column:1;grid-row:2;align-self:end;max-width:min(54vw,620px);font-size:clamp(60px,6.6vw,104px);line-height:.84;margin:25px 0 28px;text-wrap:balance;text-shadow:0 18px 55px rgba(0,0,0,.42);}
     .pe-description{grid-column:2;grid-row:2;align-self:center;position:relative;max-width:34ch;padding:25px 24px 24px 27px;border-left:1px solid rgba(218,190,143,.46);background:linear-gradient(90deg,rgba(17,11,9,.58),rgba(17,11,9,.18));backdrop-filter:blur(13px);}
     .pe-description::before{content:"NOTAS PRINCIPALES";display:block;margin-bottom:18px;font:600 8px/1 'JetBrains Mono',monospace;letter-spacing:.17em;color:#d64a55;}
-    .pe-notes{grid-column:1;grid-row:3;align-self:end;margin:0 0 22px;display:grid;grid-template-columns:repeat(4,minmax(105px,1fr));gap:1px;max-width:720px;background:rgba(218,190,143,.16);border:1px solid rgba(218,190,143,.16);}
-    .pe-note{position:relative;min-height:76px;display:flex;align-items:center;padding:13px;border:0;background:rgba(18,12,10,.5);backdrop-filter:blur(10px);}
+    .pe-notes{grid-column:1;grid-row:3;align-self:end;display:flex;flex-wrap:wrap;align-items:center;gap:7px;width:fit-content;max-width:min(640px,100%);margin:0 0 17px;background:none;border:0;}
+    .pe-note{position:relative;min-height:0;max-width:220px;padding:8px 11px;border:1px solid rgba(218,190,143,.22);border-radius:999px;background:rgba(18,12,10,.44);backdrop-filter:blur(8px);font-size:8px;line-height:1.25;letter-spacing:.075em;}
     .pe-buy{grid-column:2;grid-row:3;margin:0 0 22px;padding:18px 20px;border:1px solid rgba(218,190,143,.24);border-radius:12px;background:rgba(18,12,10,.62);backdrop-filter:blur(12px);}
     .pe-buy .pe-price{padding-left:20px;border-left:1px solid rgba(218,190,143,.22);}
     .pe-share{grid-column:1;grid-row:4;margin:0;align-self:end;}
@@ -1892,21 +1903,51 @@
   }
   @media(max-width:760px){
     .product-experience{background:#120c09;}
+    .pe-visual-orbit{bottom:76px;}
     .pe-shell{display:block;overflow-y:auto;background:#17110e;}
     .pe-visual{position:relative;height:46dvh;min-height:315px;}
     .pe-visual::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(13,8,7,.08) 35%,#17110e 100%);pointer-events:none;}
     .pe-visual::after{background:linear-gradient(180deg,transparent 42%,#17110e 100%);}
     .pe-image{filter:saturate(.9) contrast(1.06) brightness(.84);}
-    .pe-stamp{top:20px;bottom:auto;left:18px;}
+    .pe-stamp{top:16px;bottom:auto;left:16px;right:auto;z-index:7;writing-mode:horizontal-tb;transform:none;height:auto;max-width:calc(100% - 76px);padding:7px 9px;border:1px solid rgba(245,239,228,.18);border-radius:999px;background:rgba(17,11,9,.55);backdrop-filter:blur(8px);font-size:7px;line-height:1.2;white-space:normal;}
     .pe-content{position:relative;height:auto;min-height:54dvh;overflow:visible;margin-top:-72px;padding:0 18px calc(25px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0,#17110e 74px);}
     .pe-kicker{position:relative;z-index:2;margin-bottom:12px;color:#ef5966;}
     .pe-title{position:relative;z-index:2;margin:0 0 23px;font-size:clamp(42px,13vw,61px);line-height:.86;text-shadow:0 12px 34px rgba(0,0,0,.48);}
     .pe-description{order:3;position:relative;margin:0 0 16px;padding:18px 17px;border-left:1px solid rgba(218,190,143,.38);background:rgba(35,24,19,.64);font-size:12.5px;backdrop-filter:blur(12px);}
     .pe-description::before{content:"NOTAS PRINCIPALES";display:block;margin-bottom:12px;font:600 7px/1 'JetBrains Mono',monospace;letter-spacing:.15em;color:#d64a55;}
-    .pe-notes{order:4;display:flex;gap:7px;margin:0 0 17px;overflow-x:auto;scrollbar-width:none;}
-    .pe-notes::-webkit-scrollbar{display:none;}
-    .pe-note{position:relative;flex:0 0 auto;min-width:122px;min-height:58px;padding:11px;display:flex;align-items:center;background:#201612;border-color:rgba(218,190,143,.18);}
+    .pe-notes{order:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;max-width:100%;margin:0 0 15px;overflow:visible;}
+    .pe-note{position:relative;flex:0 1 auto;min-width:0;max-width:calc(50% - 3px);min-height:0;padding:7px 9px;display:flex;align-items:center;border-color:rgba(218,190,143,.2);background:rgba(32,22,18,.72);font-size:7px;line-height:1.25;letter-spacing:.06em;}
     .pe-buy{order:5;margin:0;padding:16px 17px;border:1px solid rgba(218,190,143,.22);border-radius:11px;background:#201612;}.pe-buy .pe-price{padding-left:15px;border-left:1px solid rgba(218,190,143,.2);}.pe-add{order:6;margin-top:12px;}.pe-share{order:7;margin-top:22px;}
+  }
+  /* Modal responsive: compacta la portada en ventanas bajas o medianas */
+  @media (min-width:761px) and (max-width:1020px), (min-width:761px) and (max-height:620px){
+    .pe-shell{height:min(760px,calc(100dvh - 24px));}
+    .pe-stamp{top:17px;right:58px;left:auto;bottom:auto;writing-mode:horizontal-tb;transform:none;height:auto;max-width:calc(100% - 105px);font-size:8px;letter-spacing:.12em;}
+    .pe-content{grid-template-columns:minmax(0,1.12fr) minmax(270px,.88fr);grid-template-rows:auto auto auto auto;column-gap:clamp(22px,3vw,36px);align-content:start;padding:48px clamp(28px,3.5vw,40px) 24px;}
+    .pe-kicker{grid-row:1;}
+    .pe-title{grid-row:2;align-self:center;max-width:100%;font-size:clamp(44px,5.6vw,70px);line-height:.9;margin:18px 0 20px;overflow-wrap:anywhere;}
+    .pe-description{grid-row:2;align-self:center;max-width:none;width:100%;min-width:0;padding:18px 16px 17px 19px;font-size:12.5px;line-height:1.58;overflow-wrap:anywhere;}
+    .pe-description::before{margin-bottom:11px;font-size:7px;}
+    .pe-notes{grid-row:3;max-width:100%;gap:6px;margin:0 0 12px;}
+    .pe-note{max-width:100%;padding:7px 9px;font-size:7px;}
+    .pe-buy{grid-row:3;padding:14px 15px;margin:0 0 12px;}
+    .pe-share{grid-row:4;}
+    .pe-add{grid-row:4;min-height:48px;}
+  }
+  @media (max-width:760px) and (max-height:520px){
+    .pe-shell{height:100dvh;overflow-y:auto;}
+    .pe-visual{height:39dvh;min-height:205px;}
+    .pe-visual-orbit{bottom:46px;}
+    .pe-content{min-height:0;margin-top:-38px;padding-left:16px;padding-right:16px;}
+    .pe-title{font-size:clamp(34px,8vw,48px);line-height:.9;margin-bottom:16px;}
+    .pe-description{padding:14px 14px;font-size:12px;line-height:1.5;}
+    .pe-notes{margin-bottom:11px;}
+    .pe-stamp{top:14px;max-width:calc(100% - 70px);font-size:7px;}
+  }
+  /* En vertical, tablet y escritorio muestran la portada sin órbita animada */
+  @media (min-width:761px) and (orientation:portrait){
+    .pe-visual-orbit{display:none!important;}
+    .pe-orbit-item{animation:none!important;}
   }
   /* Compartir progresivo: un gesto, luego los destinos */
   .pe-share-controls{display:flex;align-items:center;gap:9px;min-height:46px;}
@@ -1980,7 +2021,7 @@
   .brand-slab{width:166px;height:350px;padding:24px 0;background:linear-gradient(165deg,#e33a48 0%,#bc1728 48%,#8d1020 100%);box-shadow:0 36px 70px -30px rgba(200,30,44,.8);transform:rotate(-7deg);z-index:2;animation:escSlab 5.8s ease-in-out infinite;}
   .brand-slab::after{content:"";position:absolute;inset:-15% auto -15% -60%;width:25%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-16deg);animation:escSheen 5.2s ease-in-out infinite;}
   .brand-slab b{font-size:82px;color:rgba(255,255,255,.16);}
-  .brand-figure .hero-mascot{width:min(78%,330px)!important;max-height:390px;opacity:1;z-index:4;margin:0!important;filter:drop-shadow(0 30px 28px rgba(34,20,13,.25));animation:escLogoFloat 6.5s ease-in-out infinite;}
+  .brand-figure .hero-mascot{width:min(78%,330px)!important;max-height:390px;aspect-ratio:1;object-fit:contain;background:transparent;opacity:1;z-index:4;margin:0!important;filter:drop-shadow(0 30px 28px rgba(34,20,13,.25));animation:escLogoFloat 6.5s ease-in-out infinite;}
   .brand-figure:hover .hero-mascot{transform:translateY(-8px) rotate(-2deg) scale(1.035);}
   .scent-wake i{width:175px;background:linear-gradient(90deg,transparent,rgba(200,30,44,.58),transparent);}
   .brand-caption{right:-20px;bottom:16%;padding:12px 14px;border-left:2px solid var(--red);background:rgba(248,243,233,.78);box-shadow:0 16px 30px -24px rgba(34,20,13,.5);}
@@ -2332,7 +2373,7 @@
         </div>
         <div class="stamp-progress" aria-hidden="true"><div class="stamp-progress-fill" id="stampProgressFill"></div></div>
         <div class="stamp-grid" id="stampGrid"></div>
-        <p class="stamp-reward" id="stampRewardText"><b>10 sellos</b> = 1 decant de 3ml gratis. Cada compra suma un sello.</p>
+        <p class="stamp-reward" id="stampRewardText"><b>10 sellos</b> = 1 decant de 5 ml gratis. Cada compra suma un sello.</p>
         <button class="stamp-redeem-btn" id="stampRedeemBtn" style="display:none;" onclick="redeemStampCard()">Canjear recompensa</button>
         <button class="stamp-manual-btn" onclick="addStampManual()">+ Sumar sello (vendedor)</button>
       </div>
@@ -2359,7 +2400,7 @@
       <a href="#kits" class="hero-text-link"><span>Explorar kits</span><span class="kit-arrow" aria-hidden="true">↓</span></a>
     </div>
     <div class="tags" aria-label="Beneficios de compra">
-      <span class="tag"><span>3 y 5 ml</span></span>
+      <span class="tag"><span>5 ml</span></span>
       <span class="tag"><span>100% originales</span></span>
       <span class="tag"><span>Envíos nacionales</span></span>
     </div>
@@ -2368,7 +2409,7 @@
 </section>
 
 <a href="#catalogo" class="novedades-strip" onclick="setTimeout(function(){switchGender('new');}, 350);">
-  <span class="ns-text"><b>Nuevo</b><span>7 fragancias recién agregadas</span></span>
+  <span class="ns-text"><b>Nuevo</b><span>9 fragancias recién agregadas</span></span>
   <span class="ns-cta">Explorar →</span>
 </a>
 
@@ -2467,7 +2508,7 @@
         <div class="num mono">Catálogo</div>
       <h2>Nuestros Decants</h2>
     </div>
-    <p>Elige tu tamaño y agrega al carrito. Precios en pesos MXN.</p>
+    <p>Elige tu decant de 5 ml y agrega al carrito. Precios en pesos MXN.</p>
   </div>
 
   <div class="search-box">
@@ -2479,8 +2520,7 @@
   <div class="catalog-filterbar" aria-label="Filtros del catálogo">
     <div class="size-choice">
       <div class="size-tabs">
-        <button class="size-tab active" data-size="5ml" onclick="switchSize('5ml')">Decant 5 ml</button>
-        <button class="size-tab" data-size="3ml" onclick="switchSize('3ml')">Decant 3 ml</button>
+        <span class="size-tab active" data-size="5ml">Decant 5 ml</span>
       </div>
       <p class="size-yield-note" id="sizeYieldNote">Rendimiento estimado: hasta 90 atomizaciones.</p>
     </div>
@@ -2535,7 +2575,7 @@
     <div class="step">
       <div class="s-num mono">01</div>
       <h4>Arma tu pedido</h4>
-      <p>Elige tus decants por tamaño y cantidad, y agrégalos al carrito.</p>
+      <p>Elige tus decants de 5 ml y la cantidad, y agrégalos al carrito.</p>
     </div>
     <div class="step">
       <div class="s-num mono">02</div>
@@ -2711,6 +2751,7 @@
     <button class="pe-close" type="button" onclick="closeProductExperience()" aria-label="Cerrar producto">&times;</button>
     <div class="pe-visual">
       <img class="pe-image" id="peImage" src="" alt="">
+      <div class="pe-visual-orbit" id="peVisualOrbit" aria-hidden="true"></div>
       <span class="pe-stamp">Curado en La Paz &middot; Escencia</span>
     </div>
     <div class="pe-content">
@@ -2792,6 +2833,15 @@ window.__ESCENCIA_IMAGES__ = {
   "mascota_saludo": "images/mascota_saludo.webp",
   "mascota_oliendo": "images/mascota_oliendo.webp",
   "mascota_abrazo": "images/mascota_abrazo.webp",
+  "ateeq_nusuk": "images/ateeq_nusuk_editorial.webp",
+  "badee_al_oud_sublime": "images/badee_al_oud_sublime_editorial.webp",
+  "odyssey_bahamas": "images/odyssey_bahamas_editorial.webp",
+  "ajwad": "images/ajwad_editorial.webp",
+  "badee_al_oud_honor_glory": "images/badee_al_oud_honor_glory_editorial.webp",
+  "9pm_rebel": "images/9pm_rebel_editorial.webp",
+  "al_qiam_gold": "images/al_qiam_gold_editorial.webp",
+  "mashrabya": "images/mashrabya_editorial.webp",
+  "ishq_al_shuyukh_gold": "images/ishq_al_shuyukh_gold_editorial.webp",
 };
 </script>
 <script>
@@ -2799,6 +2849,15 @@ window.__ESCENCIA_IMAGES__ = {
 
   const CATALOG = {
     "5ml": [
+      {n:"Ateeq · Nusuk", p:85, d:"Unisex · Miel, lima, toronja y canela; corazón de lavanda, jazmín y tabaco, con vainilla, tonka, cedro y almizcle al fondo.", notes:["Miel","Canela","Lavanda","Jazmín","Tabaco","Vainilla","Tonka"], img:IMG.ateeq_nusuk, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Bade'e Al Oud Sublime", p:80, d:"Unisex · Manzana, lichi y rosa sobre ciruela y jazmín, con vainilla, musgo y pachulí al fondo.", notes:["Manzana","Lichi","Rosa","Ciruela","Jazmín","Vainilla","Musgo","Pachulí"], img:IMG.badee_al_oud_sublime, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Odyssey Bahamas", p:80, d:"Unisex · Frutas jugosas y acordes marinos con flores acuáticas, incienso, cedro, ámbar y almizcle.", notes:["Melón","Pera","Manzana verde","Ciruela","Acorde marino","Lirio de agua","Incienso","Cedro","Ámbar","Almizcle"], img:IMG.odyssey_bahamas, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Ajwad · Lattafa", p:80, d:"Unisex · Acordes frutales y florales de rosa y jazmín, con vainilla, ámbar, almizcle y cedro.", notes:["Frutas","Rosa","Jazmín","Vainilla","Ámbar","Almizcle","Cedro"], img:IMG.ajwad, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Bade'e Al Oud Honor & Glory", p:80, d:"Unisex · Piña y crème brûlée con cúrcuma, pimienta negra, benjuí y canela; base cremosa de cashmeran, musgo, sándalo y vainilla.", notes:["Piña","Crème brûlée","Cúrcuma","Pimienta negra","Benjuí","Canela","Sándalo","Vainilla"], img:IMG.badee_al_oud_honor_glory, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"9 PM Rebel · Afnan", p:80, d:"Unisex · Mandarina, piña y manzana verde sobre cedro, musgo de roble y vainilla; fondo de caramelo, maderas secas, ámbar gris y almizcle.", notes:["Mandarina","Piña","Manzana verde","Cedro","Musgo de roble","Vainilla","Caramelo","Almizcle"], img:IMG["9pm_rebel"], cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Al Qiam Gold · Lattafa Pride", p:85, d:"Unisex · Azafrán y frambuesa con cuero y pachulí; fondo de oud, madera de guayaco, ámbar, benjuí y vetiver.", notes:["Azafrán","Frambuesa","Cuero","Pachulí","Oud","Ámbar","Benjuí","Vetiver"], img:IMG.al_qiam_gold, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Mashrabya · Lattafa", p:80, d:"Unisex · Acorde de manzana shisha y pimienta rosa; corazón de canela, dátiles y tabaco con vainilla, caramelo, pachulí y humo de oud.", notes:["Manzana shisha","Pimienta rosa","Canela","Dátiles","Tabaco","Vainilla","Caramelo","Humo de oud"], img:IMG.mashrabya, cat:"unisex", isNew:true, arrivalBatch:true},
+      {n:"Ishq Al Shuyukh Gold · Lattafa", p:85, d:"Unisex · Caramelo y azafrán sobre gamuza, cuero y haba tonka, con vainilla, ámbar y almizcle al fondo.", notes:["Caramelo","Azafrán","Gamuza","Cuero","Haba tonka","Vainilla","Ámbar","Almizcle"], img:IMG.ishq_al_shuyukh_gold, cat:"unisex", isNew:true, arrivalBatch:true},
       {n:"Invictus Victory Absolu", p:165, d:"Pimienta negra vibrante sobre un corazón de ámbar y fondo cremoso de sándalo e incienso.", img:IMG.invictus_victory_absolu, cat:"him", isNew:true},
       {n:"Armani Code", p:105, d:"Limón y bergamota de salida, fondo de guayaco y haba tonka.", img:IMG.armani_code, cat:"him"},
       {n:"Khamrah Waha", p:105, d:"Lima y salvia frescas de salida, corazón de iris y jengibre sobre fondo de vainilla y almizcle.", img:IMG.waha, cat:"him", isNew:true},
@@ -2814,23 +2873,6 @@ window.__ESCENCIA_IMAGES__ = {
       {n:"Hawas London", p:95, d:"Bergamota y limón de salida, lavanda y fondo ambarino.", img:IMG.hawas_london, cat:"unisex"},
       {n:"Sharaf Blend", p:70, d:"Acordes gourmand-orientales con especias y madera ahumada.", img:IMG.sharaf_blend, cat:"unisex"},
       {n:"9AM", p:65, d:"Salida cítrica fresca, corazón floral y fondo almizclado.", img:IMG["9am"], cat:"unisex"},
-    ],
-    "3ml": [
-      {n:"Invictus Victory Absolu", p:115, d:"Pimienta negra vibrante sobre un corazón de ámbar y fondo cremoso de sándalo e incienso.", img:IMG.invictus_victory_absolu, cat:"him", isNew:true},
-      {n:"Armani Code", p:75, d:"Limón y bergamota de salida, fondo de guayaco y haba tonka.", img:IMG.armani_code, cat:"him"},
-      {n:"Khamrah Waha", p:65, d:"Lima y salvia frescas de salida, corazón de iris y jengibre sobre fondo de vainilla y almizcle.", img:IMG.waha, cat:"him", isNew:true},
-      {n:"Odyssey Aqua", p:45, d:"Notas acuáticas y cítricas frescas con fondo marino y almizclado, ideal para el día.", img:IMG.odyssey_aqua, cat:"him", isNew:true},
-      {n:"Dolce & Gabbana The One", p:75, d:"Pomelo y albahaca frescos sobre ámbar, cedro y tabaco.", img:IMG.dolce_gabbana, cat:"him"},
-      {n:"Versace Eros", p:70, d:"Menta fresca y vainilla dulce en un fondo intenso y envolvente.", img:IMG.versace_eros, cat:"him"},
-      {n:"Asad Elixir", p:55, d:"Azafrán y oud sobre un fondo de ámbar profundo. Uso nocturno.", img:IMG.asad_elixir, cat:"him"},
-      {n:"Riiffs Freeze", p:70, d:"Cítricos helados y maderas limpias en una salida muy fresca.", img:IMG.riiffs_freeze, cat:"him"},
-      {n:"Hawas Kobra", p:55, d:"Canela, jengibre y cítricos sobre una base especiada intensa.", img:IMG.hawas_kobra, cat:"him"},
-      {n:"Katy Perry Purr", p:45, d:"Manzana y guayaba frescas, corazón de pralina y fondo de vainilla y almizcle.", img:IMG.katy_perry, cat:"her", isNew:true},
-      {n:"Ariana Grande Sweet Like Candy", p:50, d:"Mora, pera y bergamota de salida, corazón cremoso de malvavisco y fondo de vainilla.", img:IMG.ariana_grande, cat:"her", isNew:true},
-      {n:"Fantasy Britney Spears", p:45, d:"Kiwi y lichi rojo de salida, jazmín y chocolate blanco sobre fondo de almizcle dulce.", img:IMG.fantasy, cat:"her", isNew:true},
-      {n:"Hawas London", p:65, d:"Bergamota y limón de salida, lavanda y fondo ambarino.", img:IMG.hawas_london, cat:"unisex"},
-      {n:"Sharaf Blend", p:50, d:"Acordes gourmand-orientales con especias y madera ahumada.", img:IMG.sharaf_blend, cat:"unisex"},
-      {n:"9AM", p:45, d:"Salida cítrica fresca, corazón floral y fondo almizclado.", img:IMG["9am"], cat:"unisex"},
     ]
   };
 
@@ -2852,6 +2894,18 @@ window.__ESCENCIA_IMAGES__ = {
     sweet:{title:'Calidez que atrae',copy:'Vainilla, frutas y acordes cremosos con una personalidad envolvente, expresiva y memorable.',products:['Ariana Grande Sweet Like Candy','Fantasy Britney Spears','Sharaf Blend']},
     versatile:{title:'Tu firma para todos los días',copy:'Perfiles equilibrados que acompañan oficina, salida o fin de semana sin sentirse fuera de lugar.',products:['Armani Code','9AM','Katy Perry Purr']}
   };
+
+  function mixLatestArrivals(items){
+    const existing=items.filter(item=>!item.arrivalBatch);
+    const arrivals=items.filter(item=>item.arrivalBatch);
+    if(!arrivals.length||!existing.length)return items;
+    const mixed=[];let oldIndex=0,newIndex=0;
+    while(oldIndex<existing.length||newIndex<arrivals.length){
+      if(oldIndex<existing.length)mixed.push(existing[oldIndex++]);
+      if(newIndex<arrivals.length)mixed.push(arrivals[newIndex++]);
+    }
+    return mixed;
+  }
 
   function renderRadarMood(mood){
     const data = SCENT_MOODS[mood] || SCENT_MOODS.fresh;
@@ -3006,7 +3060,8 @@ window.__ESCENCIA_IMAGES__ = {
         });
 
     const q = searchQuery.trim().toLowerCase();
-    const items = q ? baseItems.filter(item => item.n.toLowerCase().includes(q)) : baseItems;
+    const orderedItems = activeMood ? baseItems : mixLatestArrivals(baseItems);
+    const items = q ? orderedItems.filter(item => item.n.toLowerCase().includes(q)) : orderedItems;
 
     wipEl.style.display = 'none';
 
@@ -3072,11 +3127,9 @@ window.__ESCENCIA_IMAGES__ = {
   }
 
   function switchSize(size){
-    currentSize = size;
-    document.querySelectorAll('.size-tab').forEach(t => t.classList.toggle('active', t.dataset.size === size));
-    document.getElementById('sizeYieldNote').textContent = size === '5ml'
-      ? 'Rendimiento estimado: hasta 90 atomizaciones.'
-      : 'Rendimiento estimado: hasta 70 atomizaciones.';
+    currentSize = '5ml';
+    document.querySelectorAll('.size-tab').forEach(t => t.classList.toggle('active', t.dataset.size === '5ml'));
+    document.getElementById('sizeYieldNote').textContent = 'Rendimiento estimado: hasta 90 atomizaciones.';
     renderCatalog();
   }
 
@@ -3401,7 +3454,7 @@ window.__ESCENCIA_IMAGES__ = {
 
   // ---------- Tarjeta de sellos (100% local, sin backend) ----------
   var STAMP_GOAL = 10;
-  var STAMP_REWARD = 'un decant de 3ml gratis';
+  var STAMP_REWARD = 'un decant de 5ml gratis';
   var STAMP_PIN = '1234'; // cámbialo por el PIN que quieras usar en el tianguis
 
   function getStamps(){
@@ -3426,7 +3479,7 @@ window.__ESCENCIA_IMAGES__ = {
     const progress = document.getElementById('stampProgressFill');
     if(progress) progress.style.width = `${(stamps / STAMP_GOAL) * 100}%`;
 
-    const stampRewards = {1:{label:'AROMA5',detail:'5%'},3:{label:'ESCENCIA10',detail:'10%'},5:{label:'MINI15',detail:'15%'},9:{label:'DECANT3',detail:'3 ml'}};
+    const stampRewards = {1:{label:'AROMA5',detail:'5%'},3:{label:'ESCENCIA10',detail:'10%'},5:{label:'MINI15',detail:'15%'},9:{label:'DECANT5',detail:'5 ml'}};
     Object.keys(stampRewards).forEach(key => { if(Number(key) >= stamps) delete stampRewards[key]; });
     grid.innerHTML = '';
     for(let i = 0; i < STAMP_GOAL; i++){
@@ -3584,11 +3637,29 @@ window.__ESCENCIA_IMAGES__ = {
     const pieces=description.replace(/\.$/,'').split(/,|\s+y\s+|\s+sobre\s+|\s+con\s+(?:un\s+)?fondo\s+(?:de\s+)?/i).map(n=>n.replace(/^(fondo|corazón|salida)\s+(?:de\s+)?/i,'').trim()).filter(n=>n.length>2&&n.length<34);
     return [...new Set(pieces)].slice(0,4);
   }
+  function visualIngredientsForNotes(notes){
+    const text=notes.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const groups=[
+      {file:'images/note_citrus.webp',keys:['lima','limon','toronja','mandarina','bergamota','naranja','citrico']},
+      {file:'images/note_flowers.webp',keys:['rosa','jazmin','lavanda','lirio','flor','floral']},
+      {file:'images/note_fruits.webp',keys:['manzana','lichi','ciruela','pina','pera','melon','fruta','frambuesa','datil']},
+      {file:'images/note_spices.webp',keys:['canela','pimienta','azafran','curcuma','cardamomo','jengibre','especia']},
+      {file:'images/note_gourmand.webp',keys:['vainilla','caramelo','creme','cafe','chocolate','miel','tonka','brulee']},
+      {file:'images/note_woods.webp',keys:['oud','cedro','madera','vetiver','tabaco','pachuli','humo','cuero','gamuza']},
+      {file:'images/note_herbs.webp',keys:['romero','menta','hierba','verde','salvia','herbal']},
+      {file:'images/note_amber.webp',keys:['ambar','musgo','almizcle','benjui','resina','incienso']}
+    ];
+    const matched=groups.filter(group=>group.keys.some(key=>text.includes(key))).map(group=>group.file);
+    const fallback=['images/note_amber.webp','images/note_flowers.webp','images/note_woods.webp'];
+    return [...new Set([...matched,...fallback])].slice(0,3);
+  }
   function openProductExperience(product,size){
     const modal=document.getElementById('productExperience');lastFocusedElement=document.activeElement;activeProductDetail={product,size,premium:false,premiumColor:'plateado'};activeStoryFile=null;const buildId=++storyBuildId;
     document.getElementById('peImage').src=product.img||'';document.getElementById('peImage').alt=product.n;document.getElementById('peTitle').textContent=product.n;document.getElementById('peDescription').textContent=product.d;
-    document.getElementById('peNotes').innerHTML=scentNotes(product.d).map(n=>`<span class="pe-note">${n}</span>`).join('');
-    document.getElementById('peFormat').textContent=`${size} · hasta ${size==='5ml'?'90':'70'} atomizaciones`;document.getElementById('pePrice').textContent=`$${product.p}`;
+    const productNotes=product.notes||scentNotes(product.d);
+    document.getElementById('peNotes').innerHTML=productNotes.map(n=>`<span class="pe-note">${n}</span>`).join('');
+    document.getElementById('peVisualOrbit').innerHTML=visualIngredientsForNotes([...productNotes,product.d]).map((file,index)=>`<span class="pe-orbit-item ${['left','right','low'][index]}" style="--note-delay:${index*170}ms"><img class="pe-orbit-image" src="${file}" alt="" loading="lazy"></span>`).join('');
+    document.getElementById('peFormat').textContent='5ml · hasta 90 atomizaciones';document.getElementById('pePrice').textContent=`$${product.p}`;
     document.getElementById('pePackClassic').classList.add('active');document.getElementById('pePackClassic').setAttribute('aria-pressed','true');document.getElementById('pePackPremium').classList.remove('active');document.getElementById('pePackPremium').setAttribute('aria-pressed','false');
     const packaging=document.querySelector('.pe-packaging');packaging.classList.remove('premium-selected','is-switching');document.getElementById('pePackagingImage').src='images/atomizador_clasico.webp';document.getElementById('pePackagingImage').alt='Atomizador clásico transparente';document.getElementById('pePackagingCopy').textContent='Ligero, limpio y práctico para llevar tu perfume todos los días.';
     document.querySelectorAll('.pe-color-option').forEach(button=>{const selected=button.dataset.color==='plateado';button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
@@ -3627,7 +3698,7 @@ window.__ESCENCIA_IMAGES__ = {
     lines.slice(0,maxLines).forEach((value,index)=>{if(index===maxLines-1&&lines.length>maxLines)value=value.replace(/[.,;:]?$/,'…');ctx.fillText(value,x,y+(index*lineHeight));});return Math.min(lines.length,maxLines)*lineHeight;
   }
   async function createProductStory(product,size){
-    await(document.fonts?document.fonts.ready:Promise.resolve());const image=await loadStoryImage(product.img),canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;const ctx=canvas.getContext('2d'),notes=scentNotes(product.d);
+    await(document.fonts?document.fonts.ready:Promise.resolve());const image=await loadStoryImage(product.img),canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;const ctx=canvas.getContext('2d'),notes=product.notes||scentNotes(product.d);
     drawCover(ctx,image,0,0,1080,1920);ctx.fillStyle='rgba(18,11,9,.67)';ctx.fillRect(0,0,1080,1920);
     const wash=ctx.createLinearGradient(0,0,0,1920);wash.addColorStop(0,'rgba(22,14,11,.12)');wash.addColorStop(.55,'rgba(22,14,11,.28)');wash.addColorStop(1,'#17110e');ctx.fillStyle=wash;ctx.fillRect(0,0,1080,1920);
     ctx.save();ctx.beginPath();ctx.arc(540,710,405,0,Math.PI*2);ctx.clip();drawCover(ctx,image,135,305,810,810);ctx.restore();
@@ -3636,7 +3707,7 @@ window.__ESCENCIA_IMAGES__ = {
     ctx.strokeStyle='rgba(223,194,147,.34)';ctx.strokeRect(54,54,972,1812);ctx.fillStyle='#f5efe4';ctx.font='700 27px Inter, sans-serif';ctx.fillText('ESCENCIA PERFUMERÍA',86,112);ctx.fillStyle='#d54351';ctx.font='600 19px "JetBrains Mono", monospace';ctx.fillText('NOTAS PRINCIPALES',86,156);
     const tagPositions=[[86,340],[750,405],[92,1010],[758,1012]];notes.slice(0,4).forEach((note,index)=>{const[x,y]=tagPositions[index];ctx.fillStyle='rgba(19,12,10,.82)';ctx.fillRect(x,y,236,60);ctx.strokeStyle='rgba(223,194,147,.36)';ctx.strokeRect(x,y,236,60);ctx.fillStyle='#f5efe4';ctx.font='600 17px Inter, sans-serif';ctx.fillText(note.toUpperCase().slice(0,18),x+14,y+37);});
     ctx.fillStyle='#f5efe4';ctx.font='600 82px "Playfair Display", serif';const titleHeight=canvasWrap(ctx,product.n,78,1285,790,84,3),copyY=1285+titleHeight+35;ctx.fillStyle='rgba(245,239,228,.7)';ctx.font='400 27px Inter, sans-serif';canvasWrap(ctx,product.d,82,copyY,710,40,3);
-    ctx.fillStyle='#bc2031';ctx.beginPath();ctx.arc(892,1485,118,0,Math.PI*2);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='600 19px "JetBrains Mono", monospace';ctx.fillText(size.toUpperCase(),892,1455);ctx.font='600 42px "JetBrains Mono", monospace';ctx.fillText(`$${product.p}`,892,1510);ctx.font='600 14px Inter, sans-serif';ctx.fillText(`HASTA ${size==='5ml'?'90':'70'} SPRAYS`,892,1542);ctx.textAlign='left';
+    ctx.fillStyle='#bc2031';ctx.beginPath();ctx.arc(892,1485,118,0,Math.PI*2);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='600 19px "JetBrains Mono", monospace';ctx.fillText('5ML',892,1455);ctx.font='600 42px "JetBrains Mono", monospace';ctx.fillText(`$${product.p}`,892,1510);ctx.font='600 14px Inter, sans-serif';ctx.fillText('HASTA 90 SPRAYS',892,1542);ctx.textAlign='left';
     ctx.fillStyle='rgba(245,239,228,.55)';ctx.font='500 19px "JetBrains Mono", monospace';ctx.fillText('CURADO EN LA PAZ · BCS',82,1770);ctx.fillStyle='#f5efe4';ctx.font='650 25px Inter, sans-serif';ctx.fillText('escenciaperfumeria.com  →',82,1820);
     ctx.save();ctx.translate(1000,1090);ctx.rotate(Math.PI/2);ctx.fillStyle='rgba(245,239,228,.38)';ctx.font='600 18px "JetBrains Mono", monospace';ctx.fillText('PERFUMES CON PRESENCIA / DECANTS CON INTENCIÓN',0,0);ctx.restore();
     return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(new File([blob],`escencia-${productSlug(product.n)}.jpg`,{type:'image/jpeg'})):reject(new Error('canvas')),'image/jpeg',.9));
@@ -3670,7 +3741,7 @@ window.__ESCENCIA_IMAGES__ = {
   async function copyProductLink(){if(!activeProductDetail)return;await copyText(productShareUrl(activeProductDetail.product,activeProductDetail.size));showToast('Enlace del producto copiado');}
   function toggleProductShare(){const button=document.getElementById('peNativeShare'),section=button.closest('.pe-share'),open=section.classList.toggle('open');button.setAttribute('aria-expanded',String(open));}
   document.getElementById('peNativeShare').addEventListener('click',toggleProductShare);
-  function openProductFromUrl(){const params=new URLSearchParams(location.search),slug=params.get('producto');if(!slug)return;const size=params.get('size')==='3ml'?'3ml':'5ml',product=CATALOG[size].find(item=>productSlug(item.n)===slug);if(product){currentSize=size;openProductExperience(product,size);if(params.get('envase')==='premium'){selectProductPackaging(true);const color=params.get('color');if(PREMIUM_ATOMIZER_COLORS[color])selectPremiumColor(color);}}}
+  function openProductFromUrl(){const params=new URLSearchParams(location.search),slug=params.get('producto');if(!slug)return;const size='5ml',product=CATALOG[size].find(item=>productSlug(item.n)===slug);if(product){currentSize=size;openProductExperience(product,size);if(params.get('envase')==='premium'){selectProductPackaging(true);const color=params.get('color');if(PREMIUM_ATOMIZER_COLORS[color])selectPremiumColor(color);}}}
 
   document.querySelectorAll('[data-kit]').forEach(function(el){
     const key = el.getAttribute('data-kit');
