@@ -2238,6 +2238,44 @@
   }
   .pe-visual-orbit.is-scrolled-away{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
   @media(min-width:601px) and (max-height:700px){.pe-visual-orbit{display:none!important;}}
+  /* El tema oscuro cubre todas las secciones y sus superficies. */
+  html[data-theme="dark"]{color-scheme:dark;}
+  html:not([data-theme="dark"]){color-scheme:light;}
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .hero,
+  html[data-theme="dark"] #kits,
+  html[data-theme="dark"] #radar,
+  html[data-theme="dark"] #marca,
+  html[data-theme="dark"] #catalogo,
+  html[data-theme="dark"] #como-funciona,
+  html[data-theme="dark"] #envios,
+  html[data-theme="dark"] #clientes,
+  html[data-theme="dark"] footer{background:#0e0e10!important;color:#f5f0e7!important;}
+  html[data-theme="dark"] header{background:rgba(14,14,16,.94)!important;}
+  html[data-theme="dark"] .brand-intro{background:#0e0e10!important;}
+  html[data-theme="dark"] .section-head,
+  html[data-theme="dark"] #marca .section-head,
+  html[data-theme="dark"] #catalogo .section-head,
+  html[data-theme="dark"] #catalogo .catalog-filterbar{border-color:#302c2d!important;}
+  html[data-theme="dark"] .section-head h2,
+  html[data-theme="dark"] #marca .section-head h2,
+  html[data-theme="dark"] #catalogo .section-head h2,
+  html[data-theme="dark"] #marca .about-grid p,
+  html[data-theme="dark"] #marca .stat .n,
+  html[data-theme="dark"] #catalogo .product h3,
+  html[data-theme="dark"] #catalogo .product .price{color:#f5f0e7!important;}
+  html[data-theme="dark"] .section-head p,
+  html[data-theme="dark"] #marca .about-grid p+p,
+  html[data-theme="dark"] #marca .stat .l,
+  html[data-theme="dark"] #catalogo .section-head p,
+  html[data-theme="dark"] #catalogo .product .desc{color:#a8a0a0!important;}
+  html[data-theme="dark"] #catalogo .product,
+  html[data-theme="dark"] #kits .kit-card{background:#181719!important;border-color:#343033!important;}
+  html[data-theme="dark"] #catalogo .product .p-media{background:#121214!important;}
+  html[data-theme="dark"] #catalogo .product .p-footer{border-color:#343033!important;}
+  html[data-theme="dark"] #catalogo .search-box{background:#181719!important;border-color:#343033!important;color:#f5f0e7!important;}
+  html[data-theme="dark"] #catalogo .search-box input{color:#f5f0e7!important;}
+  html[data-theme="dark"] #catalogo .search-box input::placeholder{color:#8e8585!important;}
 </style>
 </head>
 <body class="has-brand-intro">
